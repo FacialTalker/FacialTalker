@@ -1,0 +1,64 @@
+{
+    "conversation_id": "00028",
+    "speaker_profile": {
+      "age": "young",
+      "gender": "female",
+      "timbre": "high",
+      "ID": 9
+    },
+    "listener_profile": {
+      "age": "young",
+      "gender": "male",
+      "timbre": "mid",
+      "ID": 27
+    },
+    "topic": "Life Events",
+    "turns": [
+      {
+        "turn_id": "0",
+        "context": "I couldn't believe how big my friend's baby had gotten since the last time I had seen her!",
+        "dialogue_history": [
+          {
+            "index": 0,
+            "role": "speaker",
+            "utterance": "My friend's baby has grown so much since the last time I had seen her!"
+          }
+        ],
+        "response": "It's crazy how quickly kiddos grow! Even in a few weeks time! Do you see your friend and her baby often?",
+        "chain_of_empathy": {
+          "speaker_emotion": "surprised",
+          "event_scenario": "Observation of a friend's baby growing significantly since the last visit.",
+          "emotion_cause": "Surprise at the rapid growth of a friend's baby.",
+          "goal_to_response": "Encouraging connection and conversation about family growth."
+        }
+      },
+      {
+        "turn_id": "1",
+        "context": "I couldn't believe how big my friend's baby had gotten since the last time I had seen her!",
+        "dialogue_history": [
+          {
+            "index": 0,
+            "role": "speaker",
+            "utterance": "My friend's baby has grown so much since the last time I had seen her!"
+          },
+          {
+            "index": 1,
+            "role": "listener",
+            "utterance": "It's crazy how quickly kiddos grow! Even in a few weeks time! Do you see your friend and her baby often?"
+          },
+          {
+            "index": 2,
+            "role": "speaker",
+            "utterance": "It had been about 8 weeks - I don't get out her way often, even though we live 30 minutes away."
+          }
+        ],
+        "response": "That is how life goes! Different schedules and demands -- I'm sure she's so thrilled when she *does* get to see you!",
+        "chain_of_empathy": {
+          "speaker_emotion": "surprised",
+          "event_scenario": "The speaker is reflecting on the rapid growth of their friend's baby over the past eight weeks since their last visit.",
+          "emotion_cause": "Surprised by the significant growth of the friend's baby since the last encounter.",
+          "goal_to_response": "To emphasize understanding and encourage connection between the speaker and their friend."
+        }
+      }
+    ]
+  }

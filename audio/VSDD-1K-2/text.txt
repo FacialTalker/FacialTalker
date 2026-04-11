@@ -1,0 +1,39 @@
+{
+      "utterance_id": "utt_005",
+      "Speaker": "spk_1",
+      "Content": "If you wanted to reliably make your mental performance bad, having a donut and a coke an hour before you were supposed to do something important is probably a pretty good way to do it.",
+      "Audio_path": "chunk_004__20260227_100816_5e530bc1.wav",
+      "Video_path": "chunk_004__20260227_100816_5e530bc1.mp4",
+      "start_speech_time": 301.005,
+      "start_utt_time": 301.005,
+      "end_time": 309.585,
+      "word_len": 35,
+      "cut_audio_path": "F:\\MM_datasets_new\\chunk_004__20260227_100816_5e530bc1_seg000\\utt_005_spk_1.wav",
+      "cut_video_path": "F:\\MM_datasets_new\\chunk_004__20260227_100816_5e530bc1_seg000\\utt_005_spk_1.mp4"
+    },
+    {
+      "utterance_id": "utt_006",
+      "Speaker": "spk_0",
+      "Content": "Exactly. It's almost like when you're sick, how you feel, right? You feel foggy, brain foggy, because you're in in your inflammation, your immune system's activated.",
+      "Audio_path": "chunk_004__20260227_100816_5e530bc1.wav",
+      "Video_path": "chunk_004__20260227_100816_5e530bc1.mp4",
+      "start_speech_time": 309.585,
+      "start_utt_time": 309.585,
+      "end_time": 316.425,
+      "word_len": 26,
+      "cut_audio_path": "F:\\MM_datasets_new\\chunk_004__20260227_100816_5e530bc1_seg000\\utt_006_spk_0.wav",
+      "cut_video_path": "F:\\MM_datasets_new\\chunk_004__20260227_100816_5e530bc1_seg000\\utt_006_spk_0.mp4"
+    },
+    {
+      "utterance_id": "utt_007",
+      "Speaker": "spk_1",
+      "Content": "You've mentioned a couple of times today about leaky gut permeability. At a high level, what can people do? I've heard I've heard the words. I kind of understand what it means. It's kind of in the name. What can people do to rebuild their gut and make it less leaky?",
+      "Audio_path": "chunk_004__20260227_100816_5e530bc1.wav",
+      "Video_path": "chunk_004__20260227_100816_5e530bc1.mp4",
+      "start_speech_time": 316.425,
+      "start_utt_time": 316.425,
+      "end_time": 328.165,
+      "word_len": 51,
+      "cut_audio_path": "F:\\MM_datasets_new\\chunk_004__20260227_100816_5e530bc1_seg000\\utt_007_spk_1.wav",
+      "cut_video_path": "F:\\MM_datasets_new\\chunk_004__20260227_100816_5e530bc1_seg000\\utt_007_spk_1.mp4"
+    }

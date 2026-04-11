@@ -1,1 +1,1111 @@
-Hello~ This is FacialTalker. 😊
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>FacialTalker Demo Page</title>
+	<link type="text/css" href="./css/basic.css" rel="stylesheet">
+	<link type="text/css" href="./css/bootstrap.min.css" rel="stylesheet">
+	<script type='text/javascript' src="./js/jquery-3.3.1.min.js"></script>
+
+<style id="mel-toggle-style">
+.mel-toggle-wrap {
+    margin-top: 8px;
+}
+
+.mel-toggle-btn {
+    background: #f5f7fa;
+    border: 1px solid #cfd8e3;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 13px;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mel-toggle-btn:hover {
+    background: #e9eef5;
+}
+
+.mel-expand-row td {
+    background: #fafbfc;
+    padding: 12px 16px;
+    border-top: none;
+    text-align: center;
+}
+
+.mel-expand-cell .mel-img {
+    display: block;
+    max-width: min(100%, 1200px);
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+}
+</style>
+
+
+<style id="beautify-style">
+:root{
+  --bg:#07111f;
+  --bg2:#0d1b2a;
+  --panel:#ffffff;
+  --panel-soft:#f7fbff;
+  --text:#1f2d3d;
+  --muted:#5b6b7c;
+  --line:#dce7f2;
+  --primary:#21c7b9;
+  --primary-2:#7fd8c8;
+  --accent:#7aa7ff;
+  --pink:#ff77b7;
+  --shadow:0 10px 30px rgba(9, 30, 66, .10), 0 3px 10px rgba(9, 30, 66, .08);
+  --radius:18px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color:var(--text);
+  /* background:graywhite; */
+}
+
+a{color:#1a6fdc;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+.main{
+  width:min(1400px, calc(100% - 32px));
+  margin:28px auto 40px auto;
+}
+
+.title{
+  position:relative;
+  border-radius:28px;
+  overflow:hidden;
+  padding:32px 22px;
+background: linear-gradient(135deg, #8b59c9 0%, #a951b1 35%, #c44f87 68%, #d85b63 100%);
+  box-shadow:0 20px 40px rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.08);
+}
+.title::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(520px 260px at 18% 18%, rgba(38,220,198,.22), transparent 55%),
+    radial-gradient(520px 260px at 80% 24%, rgba(122,167,255,.18), transparent 58%);
+  pointer-events:none;
+}
+.title img{
+  height:200px !important;
+  margin-right:18px !important;
+  filter:drop-shadow(0 8px 24px rgba(0,0,0,.22));
+}
+.title > div{
+  position:relative;
+}
+.title > div > div{
+  max-width:980px;
+  line-height:1.12;
+  font-size:clamp(28px, 3.1vw, 36px) !important;
+  font-weight:800;
+  letter-spacing:.01em;
+  text-shadow:0 3px 12px rgba(0,0,0,.32);
+}
+
+.content{
+  margin-top:18px;
+}
+
+.section{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin:18px 0;
+  overflow:hidden;
+}
+
+.section.author{
+  background:linear-gradient(180deg, #fafdff 0%, #f3f8fd 100%);
+  padding:16px 22px;
+  text-align:center;
+  font-size:18px;
+  font-weight:700;
+  color:#2d4258;
+}
+
+.section-title{
+  /* background: linear-gradient(135deg, #8b59c9 0%, #a951b1 35%, #c44f87 68%, #d85b63 100%); */
+background: linear-gradient(135deg, #a97bd7 0%, #c176c0 38%, #da7d9d 70%, #e58d7f 100%);
+  color: #fff;
+  padding: 16px 22px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  position: relative;
+}
+/* .section-title::after{
+  content:"";
+  position:absolute;
+  left:22px; bottom:10px;
+  width:72px; height:3px;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--primary), var(--accent));
+  opacity:.95;
+} */
+
+.section-content{
+  padding:20px 22px;
+}
+
+.abstract{
+  font-size:16px;
+  line-height:1.9;
+  color:#283848;
+  text-align:justify;
+}
+
+.toc .section-content{
+  background:linear-gradient(180deg, #fbfdff 0%, #f4f8fc 100%);
+}
+.toc ul{
+  margin:0;
+  padding-left:1.4rem;
+}
+.toc li{
+  margin:8px 0;
+  color:#33475b;
+}
+.toc a{
+  color:#184f9e;
+  font-weight:600;
+}
+.toc ul ul{
+  margin-top:6px;
+}
+
+.subsection-title{
+  font-size:20px;
+  font-weight:800;
+  color:#18364d;
+  margin-bottom:16px;
+  padding-left:12px;
+  border-left:4px solid var(--primary);
+}
+
+.method-img{
+  display:block;
+  width:min(100%, 1160px);
+  margin:16px auto 6px auto;
+  border-radius:18px;
+  border:1px solid var(--line);
+  background:#fff;
+  /* box-shadow:0 12px 28px rgba(15,35,65,.08); */
+}
+
+.note{
+  background:linear-gradient(180deg, #f7fcff 0%, #eef8ff 100%);
+  border:1px solid #d6e9fb;
+  border-left:5px solid var(--accent);
+  color:#294154;
+  border-radius:16px;
+  padding:16px 18px;
+  line-height:1.75;
+}
+
+.module-title{
+  font-size:22px;
+  font-weight:800;
+  color:#17324a;
+  margin-bottom:14px;
+}
+.module-content{
+  background:linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border:1px solid #e2edf7;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 22px rgba(15,35,65,.05);
+}
+
+.dialogue-context{
+  background:linear-gradient(180deg, #fbfdff 0%, #f6fbff 100%);
+  border:1px solid #dfeaf4;
+  border-radius:16px;
+  padding:18px 18px 10px 18px;
+}
+
+.dialogue-context p{
+  font-size:15px;
+  line-height:1.8;
+  color:#2b3d4d;
+}
+
+.speaker-label{
+  font-weight:800;
+  color:#163750;
+}
+
+.user-label{
+  color:#177d73;
+}
+.agent-label{
+  color:#9a3f6f;
+}
+
+.target-text{
+  margin-top:16px;
+  padding:16px 18px;
+  border-radius:16px;
+  background:linear-gradient(180deg, #f9fbff 0%, #f1f7ff 100%);
+  border:1px solid #dce7f5;
+  font-size:15px;
+  line-height:1.75;
+  color:#263b4b;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+.target-text strong{
+  color:#16334b;
+}
+
+.face-frames-grid{
+  display:flex !important;
+  flex-direction:column;
+  gap:8px !important;
+  margin:10px 0 2px 0 !important;
+}
+.face-frames-row{
+  display:grid !important;
+  grid-template-columns:repeat(10, minmax(0, 1fr));
+  gap:8px !important;
+}
+.face-frames-row img{
+  width:100% !important;
+  aspect-ratio:1 / 1;
+  object-fit:cover !important;
+  border-radius:10px !important;
+  border:1px solid #d6e2ee;
+  box-shadow:0 4px 14px rgba(12,33,59,.07);
+  transition:transform .2s ease, box-shadow .2s ease;
+  background:#f4f7fa;
+}
+.face-frames-row img:hover{
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 10px 24px rgba(12,33,59,.12);
+}
+
+.table-sample{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+  border-radius:18px;
+  border:1px solid var(--line);
+  box-shadow:0 10px 24px rgba(15,35,65,.06);
+  background:#fff;
+}
+
+.table-sample thead th{
+  background:linear-gradient(180deg, #112a41 0%, #15344f 100%);
+  color:#fff;
+  padding:14px 14px;
+  font-size:15px;
+  font-weight:800;
+  border:none !important;
+}
+
+.table-sample tbody td{
+  padding: 14px 14px;
+  border-top: 1px solid #e7eef5;
+  background: #fff;
+  text-align: center;
+  vertical-align: middle;
+}
+.table-sample tbody tr:nth-child(even) td{
+  background:#fbfdff;
+}
+
+.table-sample tbody tr:hover td{
+  background:#f6fbff;
+}
+
+.table-sample td:first-child{
+  font-weight:700;
+  color:#284254;
+  letter-spacing:.01em;
+}
+
+.table-sample audio{
+  width:min(100%, 680px);
+  display:block;
+  margin: 0 auto;
+}
+
+audio{
+  filter:drop-shadow(0 4px 8px rgba(19,43,67,.08));
+}
+
+.mel-toggle-btn,
+.baseline-toggle-btn{
+  background:linear-gradient(180deg, #ffffff 0%, #eef5fb 100%);
+  border:1px solid #c9d8e7;
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:13px;
+  font-weight:700;
+  color:#21415a;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(17,41,64,.06);
+  transition:all .2s ease;
+}
+.mel-toggle-btn:hover,
+.baseline-toggle-btn:hover{
+  background:linear-gradient(180deg, #f8fcff 0%, #e7f1fa 100%);
+  transform:translateY(-1px);
+}
+
+.mel-expand-row td{
+  background:linear-gradient(180deg, #f9fcff 0%, #f4f8fc 100%);
+  padding:16px;
+}
+.mel-expand-cell .mel-img{
+  max-width:min(100%, 1180px);
+  border-radius:12px;
+  border:1px solid #dbe7f2;
+  box-shadow:0 8px 20px rgba(19,43,67,.08);
+}
+
+.baseline-collapse-content{
+  background:linear-gradient(180deg, #ffffff 0%, #f7fbff 100%) !important;
+  border:1px solid #d7e6f2 !important;
+  border-radius:16px !important;
+  box-shadow:0 8px 20px rgba(15,35,65,.05);
+}
+.baseline-group-title{
+  color:#16334c !important;
+  font-size:15px !important;
+}
+.baseline-list li{
+  color:#31485c !important;
+  line-height:1.75 !important;
+}
+
+.section img[style*="width: 80%"]{
+  display:block;
+  width:min(100%, 1080px) !important;
+  margin:22px auto 26px auto;
+  border-radius:18px;
+  border:1px solid var(--line);
+  /* box-shadow:0 12px 28px rgba(15,35,65,.08); */
+  background:#fff;
+}
+
+@media (max-width: 980px){
+  .main{width:min(100%, calc(100% - 20px)); margin:16px auto 28px auto;}
+  .title{padding:22px 16px;}
+  /* .title img{height:104px !important; margin-right:12px !important;} */
+  .title > div{flex-direction:column; text-align:center;}
+  .title > div > div{font-size:clamp(22px, 5vw, 25px) !important;}
+  .section-title{font-size:19px;}
+  .section-content{padding:16px;}
+  .face-frames-row{grid-template-columns:repeat(5, minmax(0, 1fr)) !important;}
+  .table-sample thead th,
+  .table-sample tbody td{padding:12px 10px;}
+}
+
+@media (max-width: 640px){
+  .face-frames-row{grid-template-columns:repeat(4, minmax(0, 1fr)) !important;}
+  .title img{height:88px !important;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="main">
+	<div class="title" style="display: flex; align-items: center; justify-content: center; width: 100%; margin: 0 auto;">
+		<div style="display: inline-flex; align-items: center; z-index: 2;">
+			<img src="./img/icon.png" style="height: 200px; margin-right: 14px; flex-shrink: 0;"/>
+			<div style="color: white; text-align: center; font-size: larger;">
+				Let Me Look at You: Advanced Facial Expression Modeling for Conversational Speech Synthesis
+			</div>
+		</div>
+	</div>
+	<div class="content">
+		<div class="section author">
+			<span>Anonymous Authors</span>
+		</div>
+
+		<!-- Table of Contents -->
+		<div class="section toc">
+			<div class="section-title">TABLE OF CONTENTS</div>
+			<div class="section-content">
+				<ul>
+					<li><a href="#abstract">1. Abstract</a></li>
+					<li><a href="#method">2. Model Architecture</a></li>
+					<li>
+						<a href="#demos">3. Speech Synthesis Demos</a>
+						<ul>
+							<li><a href="#demo-multidialog">3.1 VSDD-1K Dataset</a></li>
+							<li><a href="#demo-empia">3.2 MultiDialog Dataset</a></li>
+							<li><a href="#demo-vsdd">3.3 AvaMERG Dataset</a></li>
+						</ul>
+					</li>
+					<li><a href="#audemo">4. Attention Visualization of Different Visual Encoders </a></li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- 1. Abstract -->
+		<div class="section"><a name="abstract"></a>
+			<div class="section-title">1. ABSTRACT</div>
+			<div class="section-content abstract">
+				Conversational Speech Synthesis (CSS) is a fundamental component of human-computer interaction, aiming to generate contextually appropriate, expressive, and empathetic speech. However, facial expressions encode subtle and rich affective cues that are crucial for empathetic speech interaction, whereas existing approaches often overlook this important modality. In addition, the lack of large-scale natural conversational datasets with both speech and visual modalities also limits the development of visual affect understanding in conversational settings. To address these limitations, we propose <b>FacialTalker</b>, a facial-expression-aware CSS framework built upon a large language model backbone. To efficiently encode facial expressions, we propose <b>AUTokenizer</b>, a single-codebook visual tokenizer that discretizes each frame-level facial expression into a compact token, trained with supervision from combinations of facial Action Units. We further introduce a dual direct preference optimization (<b>DualDPO</b>) strategy, which extends the DPO by jointly imposing preference constraints on both visual and speech token sequences, to enhance the model's understanding of facial expressions and speech semantics in multimodal conversational contexts. Moreover, we construct <b>VSDD-1K</b>, a large-scale multimodal dialogue dataset collected through a fully automated pipeline from real-world Internet conversations, comprising over 1,033 hours of synchronized speaker videos and speech, with more than 68% of frames containing valid faces. Extensive objective and subjective experiments demonstrate that FacialTalker consistently outperforms strong baselines in facial-expression perception and speech synthesis quality, generating speech that is more natural, expressive, and better aligned with the conversational context. The results also validate the effectiveness of our training strategy and dataset construction pipeline.
+			</div>
+		</div>
+
+		<!-- 2. Model Architecture -->
+		<div class="section"><a name="method"></a>
+			<div class="section-title">2. MODEL ARCHITECTURE</div>
+			<div class="section-content">
+				<div class="subsection-title">2.1 Overview of FacialTalker</div>
+				<img class="method-img" src="./img/FacialTalker.png" alt="FacialTalker Architecture"/>
+			</div>
+			<div class="section-content">
+				<div class="subsection-title">2.2 AUTokenizer</div>
+				<img class="method-img" src="./img/AUTokenizer.png" alt="AUTokenizer Architecture"/>
+			</div>
+		</div>
+
+		<!-- 3. Demos -->
+		<div class="section"><a name="demos"></a>
+			<div class="section-title">3. SPEECH SYNTHESIS DEMOS</div>
+			<div class="section-content">
+				<div class="note">
+					We compare FacialTalker with baselines across three datasets. For each sample, we show the dialogue context, the user's facial expression, and the synthesized speech from different models.
+				</div>
+
+				<!-- Collapsible Baseline Descriptions -->
+				<div class="baseline-collapse-wrapper" style="margin-top: 1rem;">
+					<button class="baseline-toggle-btn" onclick="toggleBaselines(this)" aria-expanded="false">
+						&#9654; Baseline Models
+					</button>
+					<div class="baseline-collapse-content" id="baselineContent" style="display:none;">
+						<div class="baseline-group">
+							<div class="baseline-group-title">(1) Baseline Models for Conversational Speech Synthesis without Visual Input</div>
+							<ul class="baseline-list">
+								<li><strong>GRU-CSS</strong>: It is a context-aware end-to-end TTS model built on a sequence-to-sequence framework. The model introduces a GRU-based conversational context encoder to enhance the current utterance representation with contextual information from the dialogue history.</li>
+								<li><strong>M<sup>2</sup>CTTS</strong>: It is an end-to-end multi-scale multi-modal conversational TTS system. The model contains a textual context module and an acoustic context module, and both modules explicitly model coarse-grained and fine-grained contextual information to improve prosody and naturalness.</li>
+								<li><strong>MSRGCN</strong>: It uses a multi-scale relational graph convolutional network to model dependencies among multi-modal context features at both the utterance level and the word level. The learned multi-scale conversational representations are then used to infer global and local speaking styles, which are injected into a FastSpeech 2 based synthesizer.</li>
+								<li><strong>ECSS</strong>: It is an emotional CSS framework composed of two main parts: a heterogeneous graph-based emotional context modeling module and a contrastive emotion renderer. The former models multi-source dialogue history to capture emotional cues, while the latter renders the target utterance with a more accurate emotion style.</li>
+								<li><strong>GPT-Talker</strong>: It transforms multi-turn multimodal dialogue history into discrete token sequences and feeds them to a GPT-style decoder-only model for unified context modeling. The predicted token sequence, which contains both semantic and style information, is then rendered into speech by a conversation-enriched VITS-based synthesizer.</li>
+							</ul>
+						</div>
+						<div class="baseline-group">
+							<div class="baseline-group-title">(2) Baseline Models for Conversational Speech Synthesis with Visual Input</div>
+							<ul class="baseline-list">
+								<li><strong>Empatheia</strong>: Originally, Empatheia is an end-to-end multimodal empathetic response generation system with three main components: a multimodal encoder, an LLM-based core reasoner, and multimodal generators. Its speech encoder is HuBERT, its visual encoder is CLIP, its LLM backbone is Vicuna and its speech generator is StyleTTS2. In the original design, the LLM reasons over multimodal dialogue inputs and outputs text, speech-related signals, and video-related signals for downstream generation. In our setting, we remove the talking-face avatar generator and retain only the speech generation branch. Moreover, since the target response text is given, the LLM is no longer used to generate free-form textual responses, but instead serves as a multimodal context modeler that conditions speech generation on the dialogue context and the target text.</li>
+								<li><strong>EmpathyEar</strong>: EmpathyEar is an avatar-based multimodal empathetic chatbot organized into three stages: encoding, reasoning, and generation. For multimodal encoding, it adopts ImageBind as a unified encoder to process text, speech, and visual inputs, followed by a linear projection layer to map multimodal features into the LLM space. Its LLM backbone is ChatGLM3-6B, and its speech generator is StyleTTS2 in the original system. In our adapted setting, we discard the talking-face generator and keep only the speech synthesis module. Since the target text is provided, the LLM is used to understand multimodal dialogue context and produce speech-related control information.</li>
+								<li><strong>UniTalker</strong>: UniTalker is a unified conversational speech-visual synthesis model built around an LLM-based context modeling module named EVSLM, whose backbone is Qwen2.5-0.5B. For speech, it follows CosyVoice2 and inserts an FSQ module into the encoder of SenseVoice-Large to tokenize conversational speech. For visual input, instead of using a conventional image encoder, UniTalker adopts a neural landmark codec that tokenizes and reconstructs facial landmark sequences. Its speech renderer is initialized from CosyVoice2-0.5B. In our setting, we remove the talking-face animation renderer and retain only the speech synthesis branch. In addition, because the target text is given, the LLM is used for multimodal context understanding and speech-related prediction conditioned on the target utterance.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<script>
+				function toggleBaselines(btn) {
+					var content = document.getElementById('baselineContent');
+					var expanded = btn.getAttribute('aria-expanded') === 'true';
+					if (expanded) {
+						content.style.display = 'none';
+						btn.setAttribute('aria-expanded', 'false');
+						btn.innerHTML = '&#9654; Baseline Models';
+					} else {
+						content.style.display = 'block';
+						btn.setAttribute('aria-expanded', 'true');
+						btn.innerHTML = '&#9660; Baseline Models';
+					}
+				}
+				</script>
+				<style>
+				.baseline-toggle-btn {
+					background: #f0f4f8;
+					border: 1px solid #c5d0dc;
+					border-radius: 4px;
+					padding: 0.5rem 1.1rem;
+					font-size: 0.97rem;
+					font-weight: 600;
+					color: #2c3e50;
+					cursor: pointer;
+					transition: background 0.2s;
+				}
+				.baseline-toggle-btn:hover {
+					background: #dde8f0;
+				}
+				.baseline-collapse-content {
+					margin-top: 0.8rem;
+					border: 1px solid #d0dce8;
+					border-radius: 6px;
+					padding: 1rem 1.4rem;
+					background: #f8fbff;
+				}
+				.baseline-group {
+					margin-bottom: 1.2rem;
+				}
+				.baseline-group:last-child {
+					margin-bottom: 0;
+				}
+				.baseline-group-title {
+					font-weight: 700;
+					font-size: 0.96rem;
+					color: #1a2e45;
+					margin-bottom: 0.6rem;
+					font-style: italic;
+				}
+				.baseline-list {
+					margin: 0;
+					padding-left: 1.4rem;
+				}
+				.baseline-list li {
+					margin-bottom: 0.55rem;
+					font-size: 0.92rem;
+					line-height: 1.6;
+					color: #333;
+				}
+				</style>
+
+			</div>
+			
+			<!-- ========== 3.1 VSDD-1K ========== -->
+			<a name="demo-vsdd"></a>
+			<div class="section-content">
+				<div class="subsection-title">3.1 VSDD-1K Dataset</div>
+			</div>
+
+			<!-- VSDD-1K Sample 1 -->
+			<div class="section-content">
+				<div class="module-title"><strong>Sample #1</strong> (VSDD-1K)</div>
+				<div class="module-content">
+					<div class="dialogue-context">
+						<p class="speaker-label">Conversational History:</p>
+						<p><span class="speaker-label agent-label">Agent:</span> "Oh, I love that. And you know what else I loved is I love that thing you added there. So you've. I want to make sure that as you're listening, you are sticking these takeaways into that backpack that Jefferson just alluded to. And so you said, first of all that you just go right in. Like, just jump right into the deep end of the pool. Don't be tap dancing around the topic and delay getting to it. This is not going to be an easy conversation. But then you just added this thing that I loved, which is. But I'm telling you this because I know you can handle it. And I want you to hear the truth, or I want you to know how I feel about this, or you don't have to like it, but you need to know this. And you just lifted me up a little bit when you said, I'm telling you this because I think you can handle it. And that makes me go, yeah, I think I can too. So lay it on me. Even though it's going to suck."</p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/VSDD-1K-1/utt_001_spk_1.wav" controls preload="none"></audio>
+						</p>
+						<p><span class="speaker-label user-label">User:</span> "Yeah, exactly. You have to. In many ways, what you say to them is going to give them the value that you want them to hold. So I'm telling you this because I know you believe in transparency. I'm coming to you with this. And I know it's not fun to talk about. You're somebody who can handle it. I know you have big shoulders. You tell them the quality that you want them to have, and they will rise up to it. They'll stand up straight into it."</p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/VSDD-1K-1/utt_002_spk_0.wav" controls preload="none"></audio>
+						</p>
+						<p style="margin: 0.5rem 0;"><strong>User Face (only a subset of the video frames is shown here: 1-20 frames):</strong></p>
+						<div class="face-frames-grid">
+							<div class="face-frames-row">
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0000.png" alt="frame 0"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0001.png" alt="frame 1"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0002.png" alt="frame 2"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0003.png" alt="frame 3"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0004.png" alt="frame 4"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0005.png" alt="frame 5"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0006.png" alt="frame 6"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0007.png" alt="frame 7"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0008.png" alt="frame 8"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0009.png" alt="frame 9"/>
+							</div>
+							<div class="face-frames-row">
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0010.png" alt="frame 10"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0011.png" alt="frame 11"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0012.png" alt="frame 12"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0013.png" alt="frame 13"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0014.png" alt="frame 14"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0015.png" alt="frame 15"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0016.png" alt="frame 16"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0017.png" alt="frame 17"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0018.png" alt="frame 18"/>
+								<img src="./audio/VSDD-1K-1/utt_002_spk_0_frames/frame_0019.png" alt="frame 19"/>
+							</div>
+						</div>
+						<style>
+						.face-frames-grid { display: flex; flex-direction: column; gap: 4px; margin-bottom: 0.5rem; }
+						.face-frames-row { display: flex; gap: 4px; }
+						.face-frames-row img { width: calc(10% - 4px); height: auto; border-radius: 3px; object-fit: cover; }
+						.mel-img { display: block; max-width: 100%; height: auto; margin-top: 6px; border: 1px solid #e0e0e0; border-radius: 3px; }
+						</style>
+					</div>
+					<div class="target-text">
+						<strong>Target Text (Agent):</strong> "Oh, I love that. You tell someone the qualities that you want them to have, and people rise up into it."
+					</div>
+					
+
+					<table class="table-sample" style="margin-top: 1.5rem;">
+						<thead>
+							<tr>
+								<th style="width: 20%; text-align: center;">Model</th>
+								<th style="text-align: center;">Generated Speech</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td style="text-align: center; font-weight: bold; background-color: #e8f5e9;">Ground Truth</td>
+								<td style="background-color: #e8f5e9;"><audio src="./audio/VSDD-1K-1/utt_003_spk_1.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/utt_003_spk_1.png" alt="mel spectrogram"/></td>
+							</tr>
+							<tr><td style="text-align: center;">GRU-CSS</td><td><audio src="./audio/VSDD-1K-1/GRU-CSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/GRU-CSS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">M<sup>2</sup>CTTS</td><td><audio src="./audio/VSDD-1K-1/M2CTTS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/M2CTTS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">MSRGCN</td><td><audio src="./audio/VSDD-1K-1/MSRGCN.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/MSRGCN.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">ECSS</td><td><audio src="./audio/VSDD-1K-1/ECSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/ECSS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">GPT-Talker</td><td><audio src="./audio/VSDD-1K-1/GPT-Talker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/GPT-Talker.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">Empatheia</td><td><audio src="./audio/VSDD-1K-1/Empatheia.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/Empatheia.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">EmpathyEar</td><td><audio src="./audio/VSDD-1K-1/EmpathyEar.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/EmpathyEar.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">UniTalker</td><td><audio src="./audio/VSDD-1K-1/UniTalker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/UniTalker.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center; font-weight: bold; background-color: #fff3e0;">FacialTalker (C)</td><td style="background-color: #fff3e0;"><audio src="./audio/VSDD-1K-1/FacialTalker-C.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/FacialTalker-C.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center; font-weight: bold; background-color: #fce4ec;">FacialTalker (D)</td><td style="background-color: #fce4ec;"><audio src="./audio/VSDD-1K-1/FacialTalker-D.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-1/FacialTalker-D.png" alt="mel spectrogram"/></td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<!-- VSDD-1K Sample 2 -->
+			<div class="section-content">
+				<div class="module-title"><strong>Sample #2</strong> (VSDD-1K)</div>
+				<div class="module-content">
+					<div class="dialogue-context">
+						<p class="speaker-label">Conversational History:</p>
+						<p><span class="speaker-label agent-label">Agent:</span> "If you wanted to reliably make your mental performance bad, having a donut and a coke an hour before you were supposed to do something important is probably a pretty good way to do it."</p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/VSDD-1K-2/utt_005_spk_1.wav" controls preload="none"></audio>
+						</p>
+						<p><span class="speaker-label user-label">User:</span> "Exactly. It's almost like when you're sick, how you feel, right? You feel foggy, brain foggy, because you're in in your inflammation, your immune system's activated."</p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/VSDD-1K-2/utt_006_spk_0.wav" controls preload="none"></audio>
+						</p>
+						<p style="margin: 0.5rem 0;"><strong>User Face (only a subset of the video frames is shown here: 1-20 frames):</strong></p>
+					<div class="face-frames-grid">
+						<div class="face-frames-row">
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0000.png" alt="frame 0"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0001.png" alt="frame 1"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0002.png" alt="frame 2"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0003.png" alt="frame 3"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0004.png" alt="frame 4"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0005.png" alt="frame 5"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0006.png" alt="frame 6"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0007.png" alt="frame 7"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0008.png" alt="frame 8"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0009.png" alt="frame 9"/>
+						</div>
+						<div class="face-frames-row">
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0030.png" alt="frame 10"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0031.png" alt="frame 11"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0032.png" alt="frame 12"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0033.png" alt="frame 13"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0034.png" alt="frame 14"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0035.png" alt="frame 15"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0036.png" alt="frame 16"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0037.png" alt="frame 17"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0038.png" alt="frame 18"/>
+							<img src="./audio/VSDD-1K-2/utt_006_spk_0_frames/frame_0039.png" alt="frame 19"/>
+						</div>
+					</div>
+					</div>
+					<div class="target-text">
+						<strong>Target Text (Agent):</strong> "You've mentioned a couple of times today about leaky gut permeability. At a high level, what can people do? I've heard I've heard the words. I kind of understand what it means. It's kind of in the name. What can people do to rebuild their gut and make it less leaky?"
+					</div>
+					
+
+					<table class="table-sample" style="margin-top: 1.5rem;">
+						<thead>
+							<tr>
+								<th style="width: 20%; text-align: center;">Model</th>
+								<th style="text-align: center;">Generated Speech</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td style="text-align: center; font-weight: bold; background-color: #e8f5e9;">Ground Truth</td>
+								<td style="background-color: #e8f5e9;"><audio src="./audio/VSDD-1K-2/utt_007_spk_1.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/utt_007_spk_1.png" alt="mel spectrogram"/></td>
+							</tr>
+							<tr><td style="text-align: center;">GRU-CSS</td><td><audio src="./audio/VSDD-1K-2/GRU-CSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/GRU-CSS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">M<sup>2</sup>CTTS</td><td><audio src="./audio/VSDD-1K-2/M2CTTS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/M2CTTS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">MSRGCN</td><td><audio src="./audio/VSDD-1K-2/MSRGCN.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/MSRGCN.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">ECSS</td><td><audio src="./audio/VSDD-1K-2/ECSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/ECSS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">GPT-Talker</td><td><audio src="./audio/VSDD-1K-2/GPT-Talker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/GPT-Talker.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">Empatheia</td><td><audio src="./audio/VSDD-1K-2/Empatheia.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/Empatheia.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">EmpathyEar</td><td><audio src="./audio/VSDD-1K-2/EmpathyEar.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/EmpathyEar.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">UniTalker</td><td><audio src="./audio/VSDD-1K-2/Unitalker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/Unitalker.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center; font-weight: bold; background-color: #fff3e0;">FacialTalker (C)</td><td style="background-color: #fff3e0;"><audio src="./audio/VSDD-1K-2/FacialTalker-C.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/FacialTalker-C.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center; font-weight: bold; background-color: #fce4ec;">FacialTalker (D)</td><td style="background-color: #fce4ec;"><audio src="./audio/VSDD-1K-2/FacialTalker-D.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/VSDD-1K-2/FacialTalker-D.png" alt="mel spectrogram"/></td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+
+			<!-- ========== 3.1 MultiDialog ========== -->
+			<a name="demo-multidialog"></a>
+			<div class="section-content">
+				<div class="subsection-title">3.2 MultiDialog Dataset</div>
+			</div>
+
+			<!-- MultiDialog Sample 1 -->
+			<div class="section-content">
+				<div class="module-title"><strong>Sample #3</strong> (MultiDialog)</div>
+				<div class="module-content">
+					<div class="dialogue-context">
+						<p class="speaker-label">Conversational History:</p>
+						<p><span class="speaker-label agent-label">Agent:</span> "Yeah that doesn't seem like a long time I think much of the time is taken by ads that makes me angry."</p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_2j.wav" controls preload="none"></audio>
+						</p>
+						<p><span class="speaker-label user-label">User:</span> "Do you like the other kinds of football ? Like soccer or rugby?"</p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h.wav" controls preload="none"></audio>
+						</p>
+						<p style="margin: 0.5rem 0;"><strong>User Face (only a subset of the video frames is shown here: 1-20 frames):</strong></p>
+						<div class="face-frames-grid">
+						<div class="face-frames-row">
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0000.png" alt="frame 0"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0001.png" alt="frame 1"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0002.png" alt="frame 2"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0003.png" alt="frame 3"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0004.png" alt="frame 4"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0005.png" alt="frame 5"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0006.png" alt="frame 6"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0007.png" alt="frame 7"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0008.png" alt="frame 8"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0009.png" alt="frame 9"/>
+						</div>
+						<div class="face-frames-row">
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0010.png" alt="frame 10"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0011.png" alt="frame 11"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0012.png" alt="frame 12"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0013.png" alt="frame 13"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0014.png" alt="frame 14"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0015.png" alt="frame 15"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0016.png" alt="frame 16"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0017.png" alt="frame 17"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0018.png" alt="frame 18"/>
+							<img src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_3h_frames/frame_0019.png" alt="frame 19"/>
+						</div>
+					</div><!-- /face-frames-grid -->
+				</div><!-- /dialogue-context -->
+				<div class="target-text">
+					<strong>Target Text (Agent):</strong> "Soccer is my favorite, I also like rugby, what about you?"
+				</div>
+				<table class="table-sample" style="margin-top: 1.5rem;">
+						<thead>
+							<tr>
+								<th style="width: 20%; text-align: center;">Model</th>
+								<th style="text-align: center;">Generated Speech</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td style="text-align: center; font-weight: bold; background-color: #e8f5e9;">Ground Truth</td>
+								<td style="background-color: #e8f5e9;"><audio src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_4j.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/t_0b134930-6235-413f-83aa-cc4a40b742c2_4j.png" alt="mel spectrogram"/></td>
+							</tr>
+							<tr><td style="text-align: center;">GRU-CSS</td><td><audio src="./audio/MultiDialog-1/GRU-CSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/GRU-CSS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">M<sup>2</sup>CTTS</td><td><audio src="./audio/MultiDialog-1/M2CTTS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/M2CTTS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">MSRGCN</td><td><audio src="./audio/MultiDialog-1/MSRGCN.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/MSRGCN.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">ECSS</td><td><audio src="./audio/MultiDialog-1/ECSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/ECSS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">GPT-Talker</td><td><audio src="./audio/MultiDialog-1/GPT-Talker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/GPT-Talker.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">Empatheia</td><td><audio src="./audio/MultiDialog-1/Empatheia.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/Empatheia.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">EmpathyEar</td><td><audio src="./audio/MultiDialog-1/EmpathyEar.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/EmpathyEar.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">UniTalker</td><td><audio src="./audio/MultiDialog-1/UniTalker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/UniTalker.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center; font-weight: bold; background-color: #fff3e0;">FacialTalker (C)</td><td style="background-color: #fff3e0;"><audio src="./audio/MultiDialog-1/FacialTalker-C.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/FacialTalker-C.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center; font-weight: bold; background-color: #fce4ec;">FacialTalker (D)</td><td style="background-color: #fce4ec;"><audio src="./audio/MultiDialog-1/FacialTalker-D.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-1/FacialTalker-D.png" alt="mel spectrogram"/></td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<!-- MultiDialog Sample 2 -->
+			<div class="section-content">
+				<div class="module-title"><strong>Sample #4</strong> (MultiDialog)</div>
+				<div class="module-content">
+					<div class="dialogue-context">
+						<p class="speaker-label">Conversational History:</p>
+						<p><span class="speaker-label agent-label">Agent:</span> "Well things have changed now so that definitely is not the case. But engineers still make more than football players." </p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_8g.wav" controls preload="none"></audio>
+						</p>
+						<p><span class="speaker-label user-label">User:</span> "Engineers makes more than football players, but not for playing football. Engineers are good at engineering." </p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c.wav" controls preload="none"></audio>
+						</p>
+						<p style="margin: 0.5rem 0;"><strong>User Face (only a subset of the video frames is shown here: 1-20 frames):</strong></p>
+						<div class="face-frames-grid">
+						<div class="face-frames-row">
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0000.png" alt="frame 0"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0001.png" alt="frame 1"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0002.png" alt="frame 2"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0003.png" alt="frame 3"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0004.png" alt="frame 4"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0005.png" alt="frame 5"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0006.png" alt="frame 6"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0007.png" alt="frame 7"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0008.png" alt="frame 8"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0009.png" alt="frame 9"/>
+						</div>
+						<div class="face-frames-row">
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0010.png" alt="frame 10"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0011.png" alt="frame 11"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0012.png" alt="frame 12"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0013.png" alt="frame 13"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0014.png" alt="frame 14"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0015.png" alt="frame 15"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0016.png" alt="frame 16"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0017.png" alt="frame 17"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0018.png" alt="frame 18"/>
+							<img src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_9c_frames/frame_0019.png" alt="frame 19"/>
+						</div>
+					</div><!-- /face-frames-grid -->
+				</div><!-- /dialogue-context -->
+				<div class="target-text">
+					<strong>Target Text (Agent):</strong> "Yup for sure. Did you know women can play too if they qualify?"
+				</div>
+				<table class="table-sample" style="margin-top: 1.5rem;">
+						<thead>
+							<tr>
+								<th style="width: 20%; text-align: center;">Model</th>
+								<th style="text-align: center;">Generated Speech</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td style="text-align: center; font-weight: bold; background-color: #e8f5e9;">Ground Truth</td>
+								<td style="background-color: #e8f5e9;"><audio src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_10g.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/t_0bb132ef-49f7-45b6-af1b-f7adffa4226b_10g.png" alt="mel spectrogram"/></td>
+							</tr>
+							<tr><td style="text-align: center;">GRU-CSS</td><td><audio src="./audio/MultiDialog-2/GRU-CSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/GRU-CSS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">M<sup>2</sup>CTTS</td><td><audio src="./audio/MultiDialog-2/M2CTTS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/M2CTTS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">MSRGCN</td><td><audio src="./audio/MultiDialog-2/MSRGCN.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/MSRGCN.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">ECSS</td><td><audio src="./audio/MultiDialog-2/ECSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/ECSS.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">GPT-Talker</td><td><audio src="./audio/MultiDialog-2/GPT-Talker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/GPT-Talker.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">Empatheia</td><td><audio src="./audio/MultiDialog-2/Empatheia.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/Empatheia.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">EmpathyEar</td><td><audio src="./audio/MultiDialog-2/EmpathyEar.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/EmpathyEar.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center;">UniTalker</td><td><audio src="./audio/MultiDialog-2/UniTalker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/UniTalker.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center; font-weight: bold; background-color: #fff3e0;">FacialTalker (C)</td><td style="background-color: #fff3e0;"><audio src="./audio/MultiDialog-2/FacialTalker-C.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/FacialTalker-C.png" alt="mel spectrogram"/></td></tr>
+							<tr><td style="text-align: center; font-weight: bold; background-color: #fce4ec;">FacialTalker (D)</td><td style="background-color: #fce4ec;"><audio src="./audio/MultiDialog-2/FacialTalker-D.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/MultiDialog-2/FacialTalker-D.png" alt="mel spectrogram"/></td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<!-- ========== 3.2 AvaMERG ========== -->
+			<a name="demo-empia"></a>
+			<div class="section-content">
+				<div class="subsection-title">3.3 AvaMERG Dataset</div>
+			</div>
+
+			<!-- EMPIA Sample 1 -->
+			<div class="section-content">
+				<div class="module-title"><strong>Sample #5</strong> (AvaMERG)</div>
+				<div class="module-content">
+					<div class="dialogue-context">
+						<p class="speaker-label">Conversational History:</p>
+						<p><span class="speaker-label agent-label">Agent:</span> "My husband lost a job but i'm hoping he can find a full time job soon."</p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/empia-1/dia00007utt0_8.wav" controls preload="none"></audio>
+						</p>
+						<p><span class="speaker-label user-label">User:</span> "He will, I have faith."</p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/empia-1/dia00007utt1_26.wav" controls preload="none"></audio>
+						</p>
+						<p style="margin: 0.5rem 0;"><strong>User Face (only a subset of the video frames is shown here: 1-20 frames):</strong></p>
+					<div class="face-frames-grid">
+						<div class="face-frames-row">
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0000.png" alt="frame 0"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0001.png" alt="frame 1"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0002.png" alt="frame 2"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0003.png" alt="frame 3"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0004.png" alt="frame 4"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0005.png" alt="frame 5"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0006.png" alt="frame 6"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0007.png" alt="frame 7"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0008.png" alt="frame 8"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0009.png" alt="frame 9"/>
+						</div>
+						<div class="face-frames-row">
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0010.png" alt="frame 10"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0011.png" alt="frame 11"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0012.png" alt="frame 12"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0013.png" alt="frame 13"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0014.png" alt="frame 14"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0015.png" alt="frame 15"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0016.png" alt="frame 16"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0017.png" alt="frame 17"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0018.png" alt="frame 18"/>
+							<img src="./audio/empia-1/dia00007utt1_26_frames/frame_0019.png" alt="frame 19"/>
+						</div>
+					</div>
+					</div>
+				</div>
+				<div class="target-text">
+					<strong>Target Text (Agent):</strong> "Thank you so much!"
+				</div>
+				<table class="table-sample" style="margin-top: 1.5rem;">
+					<thead>
+						<tr>
+							<th style="width: 20%; text-align: center;">Model</th>
+							<th style="text-align: center;">Generated Speech</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td style="text-align: center; font-weight: bold; background-color: #e8f5e9;">Ground Truth</td>
+							<td style="background-color: #e8f5e9;"><audio src="./audio/empia-1/dia00007utt2_8.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/dia00007utt2.png" alt="mel spectrogram"/></td>
+						</tr>
+						<tr><td style="text-align: center;">GRU-CSS</td><td><audio src="./audio/empia-1/GRU-CSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/GRU-CSS.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">M<sup>2</sup>CTTS</td><td><audio src="./audio/empia-1/M2CTTS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/M2CTTS.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">MSRGCN</td><td><audio src="./audio/empia-1/MSRGCN.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/MSRGCN.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">ECSS</td><td><audio src="./audio/empia-1/ECSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/ECSS.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">GPT-Talker</td><td><audio src="./audio/empia-1/GPT-Talker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/GPT-Talker.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">Empatheia</td><td><audio src="./audio/empia-1/Empatheia.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/Empatheia.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">EmpathyEar</td><td><audio src="./audio/empia-1/EmpathyEar.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/EmpathyEar.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">UniTalker</td><td><audio src="./audio/empia-1/UniTalker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/UniTalker.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center; font-weight: bold; background-color: #fff3e0;">FacialTalker (C)</td><td style="background-color: #fff3e0;"><audio src="./audio/empia-1/FacialTalker-C.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/FacialTalker-C.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center; font-weight: bold; background-color: #fce4ec;">FacialTalker (D)</td><td style="background-color: #fce4ec;"><audio src="./audio/empia-1/FacialTalker-D.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-1/FacialTalker-D.png" alt="mel spectrogram"/></td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- EMPIA Sample 2 -->
+			<div class="section-content">
+				<div class="module-title"><strong>Sample #6</strong> (AvaMERG)</div>
+				<div class="module-content">
+					<div class="dialogue-context">
+						<p class="speaker-label">Conversational History:</p>
+						<p><span class="speaker-label user-label">User:</span> "My friend's baby has grown so much since the last time I had seen her!"</p>
+						<p style="margin-top: 0.5em;">
+							<audio src="./audio/empia-2/dia00028utt0_9.wav" controls preload="none"></audio>
+						</p>
+						<p style="margin: 0.5rem 0;"><strong>User Face (only a subset of the video frames is shown here: 1-20 frames):</strong></p>
+					<div class="face-frames-grid">
+						<div class="face-frames-row">
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0000.png" alt="frame 0"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0001.png" alt="frame 1"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0002.png" alt="frame 2"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0003.png" alt="frame 3"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0004.png" alt="frame 4"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0005.png" alt="frame 5"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0006.png" alt="frame 6"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0007.png" alt="frame 7"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0008.png" alt="frame 8"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0009.png" alt="frame 9"/>
+						</div>
+						<div class="face-frames-row">
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0010.png" alt="frame 10"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0011.png" alt="frame 11"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0012.png" alt="frame 12"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0013.png" alt="frame 13"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0014.png" alt="frame 14"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0015.png" alt="frame 15"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0016.png" alt="frame 16"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0017.png" alt="frame 17"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0018.png" alt="frame 18"/>
+							<img src="./audio/empia-2/dia00028utt0_9_frames/frame_0019.png" alt="frame 19"/>
+						</div>
+					</div>
+					</div>
+				</div>
+				<div class="target-text">
+					<strong>Target Text (Agent):</strong> "It's crazy how quickly kiddos grow! Even in a few weeks time! Do you see your friend and her baby often?"
+				</div>
+				<table class="table-sample" style="margin-top: 1.5rem;">
+					<thead>
+						<tr>
+							<th style="width: 20%; text-align: center;">Model</th>
+							<th style="text-align: center;">Generated Speech</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td style="text-align: center; font-weight: bold; background-color: #e8f5e9;">Ground Truth</td>
+							<td style="background-color: #e8f5e9;"><audio src="./audio/empia-2/dia00028utt1_27.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/dia00028utt1_27.png" alt="mel spectrogram"/></td>
+						</tr>
+						<tr><td style="text-align: center;">GRU-CSS</td><td><audio src="./audio/empia-2/GRU-CSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/GRU-CSS.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">M<sup>2</sup>CTTS</td><td><audio src="./audio/empia-2/M2CTTS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/M2CTTS.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">MSRGCN</td><td><audio src="./audio/empia-2/MSRGCN.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/MSRGCN.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">ECSS</td><td><audio src="./audio/empia-2/ECSS.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/ECSS.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">GPT-Talker</td><td><audio src="./audio/empia-2/GPT-Talker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/GPT-Talker.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">Empatheia</td><td><audio src="./audio/empia-2/Empatheia.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/Empatheia.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">EmpathyEar</td><td><audio src="./audio/empia-2/EmpathyEar.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/EmpathyEar.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center;">UniTalker</td><td><audio src="./audio/empia-2/UniTalker.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/UniTalker.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center; font-weight: bold; background-color: #fff3e0;">FacialTalker (C)</td><td style="background-color: #fff3e0;"><audio src="./audio/empia-2/FacialTalker-C.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/FacialTalker-C.png" alt="mel spectrogram"/></td></tr>
+						<tr><td style="text-align: center; font-weight: bold; background-color: #fce4ec;">FacialTalker (D)</td><td style="background-color: #fce4ec;"><audio src="./audio/empia-2/FacialTalker_D.wav" controls preload="none"></audio><br><img class="mel-img" src="./audio/empia-2/FacialTalker_D.png" alt="mel spectrogram"/></td></tr>
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+
+		<!-- AU demo -->
+		<div class="section"><a name="audemo"></a>
+			<div class="section-title">4. Attention Visualization of Different Visual Encoders</div>
+			<img class="method-img" style="width: 80%;" src="./img/AU.png"/>
+		</div>
+
+	</div><!-- end content -->
+</div><!-- end main -->
+
+
+<script id="mel-toggle-script">
+document.addEventListener("DOMContentLoaded", function () {
+    const rows = document.querySelectorAll("table.table-sample tbody tr");
+
+    rows.forEach((row) => {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 2) return;
+
+        const modelCell = cells[0];
+        const contentCell = cells[1];
+        const melImg = contentCell.querySelector("img.mel-img");
+
+        if (!melImg) return;
+
+        // Remove a <br> immediately before the mel image if present
+        let prev = melImg.previousSibling;
+        while (prev && prev.nodeType === Node.TEXT_NODE && !prev.textContent.trim()) {
+            prev = prev.previousSibling;
+        }
+        if (prev && prev.nodeName === "BR") {
+            prev.remove();
+        }
+
+        // Move mel image out of the audio cell
+        melImg.remove();
+
+        // Add button under the model name cell
+        const btnWrap = document.createElement("div");
+        btnWrap.className = "mel-toggle-wrap";
+
+        const btn = document.createElement("button");
+        btn.className = "mel-toggle-btn";
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Show Spectrogram";
+
+        btnWrap.appendChild(btn);
+        modelCell.appendChild(btnWrap);
+
+        // Create expandable row below current row
+        const melRow = document.createElement("tr");
+        melRow.className = "mel-expand-row";
+        melRow.style.display = "none";
+
+        const melCell = document.createElement("td");
+        melCell.colSpan = 2;
+        melCell.className = "mel-expand-cell";
+
+        melCell.appendChild(melImg);
+        melRow.appendChild(melCell);
+
+        row.parentNode.insertBefore(melRow, row.nextSibling);
+
+        btn.addEventListener("click", function () {
+            const isHidden = melRow.style.display === "none";
+            melRow.style.display = isHidden ? "table-row" : "none";
+            btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+            btn.textContent = isHidden ? "Hide Spectrogram" : "Show Spectrogram";
+        });
+    });
+});
+</script>
+
+</body>
+</html>
